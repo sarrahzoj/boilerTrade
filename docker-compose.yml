@@ -1,0 +1,17 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: purdue
+      POSTGRES_PASSWORD: purdue
+      POSTGRES_DB: sentiment_exchange
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql
+      - ./db/seed_assets.sql:/docker-entrypoint-initdb.d/002-seed_assets.sql
+volumes:
+  db-data:

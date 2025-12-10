@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purdue Sentiment Exchange</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Purdue Sentiment Exchange</h1>
+    <p class="sub">Trade Purdue campus sentiment indexes with play points.</p>
+  </header>
+
+  <section class="market-header">
+    <div class="metric"><small>Asset</small><strong id="mh-asset">Select an asset</strong></div>
+    <div class="metric"><small>Last trade</small><strong id="mh-last">–</strong></div>
+    <div class="metric"><small>Best bid</small><strong id="mh-bid">–</strong></div>
+    <div class="metric"><small>Best ask</small><strong id="mh-ask">–</strong></div>
+    <div class="metric"><small>Volume</small><strong id="mh-vol">–</strong></div>
+  </section>
+
+  <main>
+    <section id="users" class="panel">
+      <h2>Users</h2>
+      <div class="row">
+        <input id="handle" type="text" placeholder="handle (e.g. arnav)" />
+        <button id="createUserBtn">Create</button>
+      </div>
+      <div id="user-list" class="pill-row"></div>
+      <div id="debug-seed" class="row info hidden">
+        <button id="seedPositionBtn" class="ghost">Seed Position (debug)</button>
+        <small>For selected user + asset</small>
+      </div>
+    </section>
+
+    <section id="center" class="panel">
+      <h2>Markets</h2>
+      <div id="assets-table" class="table"></div>
+      <div class="grid-two" style="margin-top:12px;">
+        <div>
+          <h3>Order Book</h3>
+          <div id="orderbook" class="table"></div>
+        </div>
+        <div>
+          <h3>Recent Trades</h3>
+          <div id="asset-trades" class="table"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="right" class="right-column">
+      <div class="panel">
+        <h2>Place Order</h2>
+        <div class="row info" id="selection-info">Select a user and asset to trade.</div>
+        <div class="form-grid">
+          <label>Side
+            <select id="side">
+              <option>BUY</option>
+              <option>SELL</option>
+            </select>
+          </label>
+          <label>Price
+            <input id="price" type="number" step="0.01" min="0" />
+          </label>
+          <label>Quantity
+            <input id="quantity" type="number" step="0.01" min="0" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="submitOrderBtn">Submit Order</button>
+        </div>
+        <div class="status-line" id="order-status"></div>
+      </div>
+
+      <div class="panel">
+        <h3>My position (selected asset)</h3>
+        <div id="my-position"></div>
+      </div>
+
+      <div class="panel">
+        <h3>My portfolio</h3>
+        <div class="table" id="positions-table"></div>
+        <h3>My open orders</h3>
+        <div class="table" id="orders-table"></div>
+        <h3>My trades</h3>
+        <div class="table" id="trades-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Demo only. Data resets if DB resets.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
